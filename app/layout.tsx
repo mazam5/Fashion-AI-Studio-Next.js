@@ -3,6 +3,9 @@ import { Raleway, Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/app-sidebar";
+import StoreProvider from "./StoreProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -29,21 +32,29 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.className} ${raleway.variable} antialiased`}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <main>{children}</main>
-          <Toaster
-            duration={4000}
-            richColors
-            expand
-            position="bottom-center"
-            closeButton
-          />
-        </ThemeProvider>
+        <StoreProvider>
+          <SidebarProvider>
+            <ThemeProvider
+              attribute="class"
+              defaultTheme="system"
+              enableSystem
+              disableTransitionOnChange
+            >
+              <AppSidebar />
+              <main className="w-full">
+                <SidebarTrigger className="fixed" />
+                {children}
+              </main>
+              <Toaster
+                duration={4000}
+                richColors
+                expand
+                position="bottom-center"
+                closeButton
+              />
+            </ThemeProvider>
+          </SidebarProvider>
+        </StoreProvider>
       </body>
     </html>
   );
