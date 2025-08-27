@@ -39,6 +39,7 @@ export default function RootLayout({
           <Toaster
             duration={4000}
             richColors
+            expand
             position="bottom-center"
             closeButton
           />
