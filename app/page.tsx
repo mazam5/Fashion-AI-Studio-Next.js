@@ -1,3 +1,9 @@
+import ImagePrompt from "@/components/image-prompt";
+
 export default function Home() {
-  return <div></div>;
+  return (
+    <div className="flex items-center justify-center min-h-screen">
+      <ImagePrompt />
+    </div>
+  );
 }
