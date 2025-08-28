@@ -52,6 +52,7 @@ const ImagePrompt = () => {
           )}
         </div>
         <Card
+          data-testid="image-prompt-form-card"
           role="form"
           aria-label="Image prompt generation form"
           id="prompt-form-card"
@@ -70,6 +71,7 @@ const ImagePrompt = () => {
                     </FormLabel>
                     <FormControl>
                       <Textarea
+                        data-testid="prompt-textarea"
                         {...field}
                         id="prompt"
                         name="prompt"
@@ -109,6 +111,7 @@ const ImagePrompt = () => {
                           defaultValue={field.value}
                         >
                           <SelectTrigger
+                            data-testid="style-select"
                             id="style-select"
                             name="style-select"
                             className="w-[180px]"
@@ -122,6 +125,7 @@ const ImagePrompt = () => {
                                 aria-label={style}
                                 value={style}
                                 key={style}
+                                data-testid={`style-option-${style}`}
                               >
                                 {style}
                               </SelectItem>
@@ -148,6 +152,7 @@ const ImagePrompt = () => {
                 ) : (
                   <Button
                     type="submit"
+                    data-testid="generate-button"
                     title="Generate"
                     aria-label="Generate"
                     className="bg-violet-700 text-white font-semibold hover:bg-violet-600 focus-visible:ring-2 focus-visible:ring-violet-400"

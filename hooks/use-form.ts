@@ -43,7 +43,7 @@ const useFormHook = () => {
     abortControllerRef.current = new AbortController();
 
     const requestPromise = retryWithBackoff(() =>
-      axios.post(`${process.env.NEXT_PUBLIC_API_URL}/api`, formBody, {
+      axios.post(`${process.env.NEXT_PUBLIC_URL}/api`, formBody, {
         signal: abortControllerRef.current?.signal,
       })
     );

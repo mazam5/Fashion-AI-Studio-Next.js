@@ -45,12 +45,14 @@ export function AppSidebar() {
 
   return (
     <Sidebar
+      data-testid="sidebar"
       role="navigation"
       aria-label="App sidebar with history and theme settings"
     >
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel
+            data-testid="history-label"
             id="history-label"
             className="text-xl font-bold"
             aria-label="Prompt history section"
@@ -58,7 +60,11 @@ export function AppSidebar() {
           >
             History
           </SidebarGroupLabel>
-          <SidebarGroupContent role="list" aria-labelledby="history-label">
+          <SidebarGroupContent
+            data-testid="history-list"
+            role="list"
+            aria-labelledby="history-label"
+          >
             <SidebarMenu className="gap-2">
               {allPrompts
                 .toReversed()
@@ -67,6 +73,7 @@ export function AppSidebar() {
                   <SidebarMenuItem
                     key={item.id}
                     role="listitem"
+                    data-testid="history-item"
                     className="cursor-pointer"
                   >
                     <SidebarMenuButton
@@ -107,7 +114,11 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <SidebarMenu role="menu">
+        <SidebarMenu
+          role="menu"
+          aria-label="Theme selection"
+          data-testid="theme-menu"
+        >
           <SidebarMenuItem role="none">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -131,6 +142,7 @@ export function AppSidebar() {
               >
                 <DropdownMenuItem
                   role="menuitem"
+                  data-testid="light-theme-menu-item"
                   tabIndex={0}
                   onClick={() => setTheme("light")}
                 >
@@ -139,6 +151,7 @@ export function AppSidebar() {
                 <DropdownMenuItem
                   role="menuitem"
                   tabIndex={0}
+                  data-testid="dark-theme-menu-item"
                   onClick={() => setTheme("dark")}
                 >
                   Dark

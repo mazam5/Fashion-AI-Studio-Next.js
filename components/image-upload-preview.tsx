@@ -53,6 +53,7 @@ const ImageUploadPreview = ({
           </FormLabel>
           <FormControl>
             <Input
+              data-testid="image-upload-input"
               id="image-upload"
               name="image"
               type="file"
