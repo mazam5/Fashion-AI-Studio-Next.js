@@ -1,8 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ✨ Fashion AI Studio
 
-## Getting Started
+A Next.js application that lets users upload images, provide a prompt, and choose a style to generate AI-powered fashion designs.
 
-First, run the development server:
+It is a Progressive Web App (PWA). This can be installed on any device and run on any browser. It that uses the Next.js route's API to generate output based on the user's input prompt, style and image.
+
+The backend API returns a response with:
+
+```bash
+{
+  "id": "123",
+  "imageUrl": "<https://example.com/image.png>",
+  "prompt": "Streetwear outfit in cyberpunk style",
+  "style": "Cyberpunk",
+  "createdAt": "2025-08-28T12:34:56Z"
+}
+```
+
+## 🚀 Getting Started
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/mazam5/fashion-ai-studio-next-js
+```
+
+### Install Dependencies
+
+```bash
+npm install
+# or
+yarn
+# or
+pnpm install
+# or
+bun install
+```
+
+### Start the Development Server
+
+```bash
+cd fashion-ai-studio-next-js
+```
 
 ```bash
 npm run dev
@@ -14,23 +52,73 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open 👉 <http://localhost:3000>
+ to see it in action.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🌟 How to Use
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Upload an image
+Provide your fashion prompt & choose a style.
 
-## Learn More
+Generate AI design
+Get your styled output instantly.
 
-To learn more about Next.js, take a look at the following resources:
+## Run End-to-End (E2E) Tests
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Test are defined with the [Playwright](https://playwright.dev/) framework.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run test-e2e
+# or
+yarn test-e2e
+# or
+pnpm test-e2e
+```
 
-## Deploy on Vercel
+or run the UI tests with:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run test-e2e-ui
+# or
+yarn test-e2e-ui
+# or
+pnpm test-e2e-ui
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🛠️ Technologies Used
+
+- ⚡ [Next.js](https://nextjs.org/)
+ – React framework for modern web apps
+
+- 🎨 [Tailwind CSS](https://tailwindcss.com/)
+ – Utility-first CSS framework
+
+- 🧩 [Shadcn](https://shadcn.com)
+ – Reusable UI components
+
+- ▲ [Vercel](https://vercel.com/)
+ –  Deployment
+
+## Design Notes
+
+I have developed this web app by using Next.js, Shadcn, and Tailwind CSS.
+
+- Used Next.js for building the app.
+
+- The app is a Progressive Web App (PWA). This can be installed on any device and run on any browser.
+
+- Used Tailwind CSS to create a responsive and visually appealing design.
+
+- Used Shadcn to create reusable UI components.
+
+- Deployed the app with Vercel.
+
+## 🚀 Deployment
+
+- Deployed with Vercel → 🌐 [Live Demo](https://fashion-ai-studio-next-js.vercel.app/)
+
+- 💡 Future Enhancements
+
+- 🎭 Advanced style presets
+
+- Progressive Web App (PWA)
