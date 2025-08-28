@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
-import { Raleway, Inter } from "next/font/google";
-import { ThemeProvider } from "@/components/theme-provider";
-import "./globals.css";
-import { Toaster } from "@/components/ui/sonner";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import StoreProvider from "@/components/providers/store-provider";
 import { AppSidebar } from "@/components/app-sidebar";
-import StoreProvider from "./StoreProvider";
+import { ThemeProvider } from "@/components/providers/theme-provider";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import type { Metadata } from "next";
+import { Inter, Raleway } from "next/font/google";
+import "./globals.css";
+import { Toaster } from "sonner";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -32,14 +32,14 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.className} ${raleway.variable} antialiased`}>
-        <StoreProvider>
-          <SidebarProvider>
-            <ThemeProvider
-              attribute="class"
-              defaultTheme="system"
-              enableSystem
-              disableTransitionOnChange
-            >
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <SidebarProvider defaultOpen>
+            <StoreProvider>
               <AppSidebar />
               <main className="w-full">
                 <SidebarTrigger className="fixed" />
@@ -52,9 +52,9 @@ export default function RootLayout({
                 position="bottom-center"
                 closeButton
               />
-            </ThemeProvider>
+            </StoreProvider>
           </SidebarProvider>
-        </StoreProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

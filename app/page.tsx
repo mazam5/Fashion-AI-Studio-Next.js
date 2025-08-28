@@ -1,8 +1,9 @@
+"use client";
 import ImagePrompt from "@/components/image-prompt";
 
 export default function Home() {
   return (
-    <div className="flex flex-col justify-center min-h-screen bg-background gap-6">
+    <div className="flex w-full h-full">
       <ImagePrompt />
     </div>
   );
